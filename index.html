@@ -75,15 +75,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Micr
 
       
 
-<button type="button" id="exportImgBtn" disabled class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm transition-colors disabled:opacity-40 disabled:cursor-not-allowed" title="下载带编号标注的高清 PNG 图片">
-<i data-lucide="download" class="w-3.5 h-3.5"></i>
-<span>导出 PNG</span>
-</button>
 
-<button type="button" id="exportJpgBtn" disabled class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700/80 transition-colors disabled:opacity-40 disabled:cursor-not-allowed" title="下载带编号标注的 JPG 图片，文件更小">
-<i data-lucide="download" class="w-3.5 h-3.5"></i>
-<span>导出 JPG</span>
-</button>
 
       <button type="button" id="closeImgBtn" disabled class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800/90 hover:bg-red-950/50 hover:text-red-400 text-slate-200 border border-slate-700/80 transition-colors disabled:opacity-40 disabled:cursor-not-allowed" title="关闭当前图片并清空标注">
         <i data-lucide="x" class="w-3.5 h-3.5"></i>
@@ -323,8 +315,6 @@ const SAVE_KEY = 'image-annotator-v2';
     const undoBtn = document.getElementById('undoBtn');
     const clearBtn = document.getElementById('clearBtn');
     const copyImgBtn = document.getElementById('copyImgBtn');
-const exportImgBtn = document.getElementById('exportImgBtn');
-const exportJpgBtn = document.getElementById('exportJpgBtn');
 const closeImgBtn = document.getElementById('closeImgBtn');
 const redoBtn = document.getElementById('redoBtn');
 const saveStatus = document.getElementById('saveStatus');
@@ -392,8 +382,6 @@ function loadImageElement(imgEl) {
       zoomBar.classList.remove('hidden');
       zoomBar.classList.add('flex');
       copyImgBtn.disabled = false;
-exportImgBtn.disabled = false;
-exportJpgBtn.disabled = false;
 closeImgBtn.disabled = false;
       uploadBtnText.textContent = '换图';
 
@@ -429,8 +417,6 @@ closeImgBtn.disabled = false;
       zoomBar.classList.add('hidden');
       zoomBar.classList.remove('flex');
       copyImgBtn.disabled = true;
-      exportImgBtn.disabled = true;
-      exportJpgBtn.disabled = true;
       closeImgBtn.disabled = true;
       uploadBtnText.textContent = '导入图片';
       saveStatus.textContent = '默认空白，不自动恢复';
@@ -1283,22 +1269,6 @@ outCtx.drawImage(state.image, 0, 0, state.imgWidth, state.imgHeight);
       return 'annotated_' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) +
         '-' + pad(d.getHours()) + pad(d.getMinutes()) + '.' + ext;
     }
-    document.getElementById('exportImgBtn').addEventListener('click', () => {
-      if (!state.image) return;
-      const link = document.createElement('a');
-      link.download = stampName('png');
-      link.href = buildRenderedCanvas(false).toDataURL('image/png');
-      link.click();
-      showToast('已导出带标注的 PNG 图片');
-    });
-    exportJpgBtn.addEventListener('click', () => {
-      if (!state.image) return;
-      const link = document.createElement('a');
-      link.download = stampName('jpg');
-      link.href = buildRenderedCanvas(true).toDataURL('image/jpeg', 0.92);
-      link.click();
-      showToast('已导出带标注的 JPG 图片');
-    });
 
     // Export / import annotation record (JSON)
 document.getElementById('exportRecordBtn').addEventListener('click', () => {
